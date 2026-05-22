@@ -11,6 +11,14 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+
+# Local test artifacts
+/api_*.json
+/osm_test.json
+/tmp*.html
+/tmp*.js
+/ce/
 
 # Editor directories and files
 .vscode/*

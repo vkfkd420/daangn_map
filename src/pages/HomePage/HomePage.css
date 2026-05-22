@@ -1,0 +1,86 @@
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 48px 16px 32px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.home-page__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.home-page__logo {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.home-page__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gray-900);
+  letter-spacing: -0.02em;
+}
+
+.home-page__desc {
+  font-size: 15px;
+  color: var(--gray-600);
+  line-height: 1.5;
+}
+
+.home-page__suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.home-page__suggestions-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+
+.home-page__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.home-page__chip {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-800);
+  background: var(--gray-100);
+  border-radius: var(--radius-full);
+  transition: background var(--transition), color var(--transition);
+}
+
+.home-page__chip:hover {
+  background: var(--daangn-orange-light);
+  color: var(--daangn-orange);
+}
+
+@media (min-width: 768px) {
+  .home-page {
+    padding: 80px 24px 48px;
+    gap: 40px;
+  }
+
+  .home-page__logo {
+    font-size: 56px;
+  }
+
+  .home-page__title {
+    font-size: 28px;
+  }
+
+  .home-page__desc {
+    font-size: 16px;
+  }
+}

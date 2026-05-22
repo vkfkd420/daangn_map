@@ -1,0 +1,70 @@
+.sale-status-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+}
+
+.sale-status-tabs__tab {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-600);
+  background: transparent;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  transition: background var(--transition), color var(--transition);
+}
+
+.sale-status-tabs__tab:hover {
+  color: var(--gray-900);
+  background: var(--gray-50);
+}
+
+.sale-status-tabs__tab--active {
+  color: var(--white);
+  background: var(--daangn-orange);
+}
+
+.sale-status-tabs__tab--active:hover {
+  color: var(--white);
+  background: var(--daangn-orange-dark);
+}
+
+.sale-status-tabs__count {
+  margin-left: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.sale-status-tabs--sheet {
+  gap: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.sale-status-tabs--sheet .sale-status-tabs__tab {
+  padding: 10px 12px;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.sale-status-tabs--sheet .sale-status-tabs__tab--active {
+  color: var(--daangn-orange);
+  background: transparent;
+  border-bottom-color: var(--daangn-orange);
+}
+
+.sale-status-tabs--sheet .sale-status-tabs__tab--active:hover {
+  color: var(--daangn-orange);
+  background: transparent;
+}

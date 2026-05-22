@@ -1,0 +1,37 @@
+:root {
+  --daangn-orange: #ff6f0f;
+  --daangn-orange-light: #fff0e6;
+  --daangn-orange-dark: #e65f00;
+
+  --gray-900: #212124;
+  --gray-800: #343a40;
+  --gray-700: #495057;
+  --gray-600: #868b94;
+  --gray-500: #adb5bd;
+  --gray-400: #ced4da;
+  --gray-300: #dee2e6;
+  --gray-200: #eaecf0;
+  --gray-100: #f2f3f6;
+  --gray-50: #f9fafb;
+
+  --white: #ffffff;
+  --black: #000000;
+
+  --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+
+  --header-height: 52px;
+  --bottom-nav-height: 56px;
+  --max-content-width: 640px;
+  --desktop-max-width: 1200px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  --transition: 0.2s ease;
+}
