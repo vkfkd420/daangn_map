@@ -2,13 +2,14 @@ import { Component, Suspense, useEffect, useMemo, type ReactNode } from 'react';
 import { Container, Marker, NaverMap, Polygon, useMap, useNavermaps } from 'react-naver-maps';
 import { MAP_CENTER } from '../../types/product';
 import type { RegionBoundary } from '../../types/map';
-import { groupProductsForMapMarkers, type RegionGroup } from '../../utils/groupProductsByLocation';
+import { resolveMapMarkers, type RegionGroup } from '../../utils/groupProductsByLocation';
 import type { Product } from '../../types/product';
 import type { MapCoord } from '../../utils/mapDistance';
 import './MapView.css';
 
 type MapViewProps = {
   products: Product[];
+  emptySearchRegion?: { name: string; lat: number; lng: number } | null;
   selectedLocation: string | null;
   onMarkerSelect: (location: string) => void;
   searchCenter: MapCoord | null;
@@ -225,6 +226,7 @@ function RegionMarker({
 
 function MapContent({
   products,
+  emptySearchRegion,
   selectedLocation,
   onMarkerSelect,
   searchCenter,
@@ -238,7 +240,10 @@ function MapContent({
   onUserDragStart,
   onBoundsFitted,
 }: MapViewProps) {
-  const markerGroups = useMemo(() => groupProductsForMapMarkers(products), [products]);
+  const markerGroups = useMemo(
+    () => resolveMapMarkers(products, emptySearchRegion),
+    [emptySearchRegion, products],
+  );
 
   return (
     <Container className="map-view__container" style={{ width: '100%', height: '100%' }}>

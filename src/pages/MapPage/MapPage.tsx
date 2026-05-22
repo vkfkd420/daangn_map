@@ -198,6 +198,14 @@ export default function MapPage() {
     searchBoundary?.cityName ?? region?.depth1RegionName,
   );
 
+  const emptySearchRegion = useMemo(() => {
+    if (loading || products.length > 0 || !searchCenter) return null;
+
+    const name = searchBoundary?.regionName || region?.name || '검색 지역';
+
+    return { name, lat: searchCenter.lat, lng: searchCenter.lng };
+  }, [loading, products.length, region?.name, searchBoundary?.regionName, searchCenter]);
+
   const previewAreaLabel = formatAreaLabel(
     previewBoundary?.regionName ?? previewRegionName,
     previewBoundary?.guName,
@@ -211,6 +219,7 @@ export default function MapPage() {
       <div className="map-page__map">
         <MapView
           products={mapProducts}
+          emptySearchRegion={emptySearchRegion}
           selectedLocation={selectedLocation}
           onMarkerSelect={handleMarkerSelect}
           searchCenter={displayCenter}

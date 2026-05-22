@@ -69,6 +69,30 @@ export function groupProductsForMapMarkers(products: Product[]): RegionGroup[] {
     );
 }
 
+export function buildEmptySearchRegionMarker(
+  location: string,
+  center: { lat: number; lng: number },
+): RegionGroup {
+  return {
+    location,
+    lat: center.lat,
+    lng: center.lng,
+    count: 0,
+    availableCount: 0,
+    products: [],
+  };
+}
+
+export function resolveMapMarkers(
+  products: Product[],
+  emptySearchRegion?: { name: string; lat: number; lng: number } | null,
+): RegionGroup[] {
+  const markers = groupProductsForMapMarkers(products);
+  if (markers.length > 0) return markers;
+  if (!emptySearchRegion) return [];
+  return [buildEmptySearchRegionMarker(emptySearchRegion.name, emptySearchRegion)];
+}
+
 export function getLocationGroupForTab(
   products: Product[],
   location: string,
